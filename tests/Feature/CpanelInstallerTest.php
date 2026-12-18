@@ -1918,4 +1918,15 @@ PHP;
         // Insecure HTTP on localhost is permitted
         $this->assertNull($installer->validateDatabaseConfig(['app_url' => 'http://127.0.0.1:8080'] + $validData));
     }
+
+    public function test_frankenphp_is_recognized_as_compatible_handler(): void
+    {
+        $handler = InstallationManager::detectPhpHandler('frankenphp');
+
+        $this->assertSame('frankenphp', $handler['sapi']);
+        $this->assertSame('FrankenPHP', $handler['name']);
+        $this->assertSame('compatible', $handler['status']);
+        $this->assertTrue($handler['supported']);
+    }
+
 }
